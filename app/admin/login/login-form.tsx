@@ -22,6 +22,7 @@ export function LoginForm({ notice }: { notice?: string }) {
           type="email"
           autoComplete="username"
           required
+          maxLength={254}
           defaultValue={state.email}
           aria-describedby={message ? "login-error" : undefined}
           aria-invalid={state.error ? true : undefined}
@@ -36,6 +37,7 @@ export function LoginForm({ notice }: { notice?: string }) {
           type="password"
           autoComplete="current-password"
           required
+          maxLength={200}
           aria-describedby={message ? "login-error" : undefined}
           aria-invalid={state.error ? true : undefined}
           className="admin-input"
