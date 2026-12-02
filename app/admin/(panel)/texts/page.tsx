@@ -8,7 +8,9 @@ export const metadata: Metadata = { title: "ტექსტები" };
 
 export default async function TextsPage() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("texts").select("key, value");
+  const { data, error } = await supabase.from("texts").select("key, value");
+  // Never show an empty form on a failed read: saving it would overwrite every text with "".
+  if (error) throw new Error(`Could not load texts: ${error.message}`);
   const stored = Object.fromEntries((data ?? []).map((r) => [r.key, r.value]));
   const initial = Object.fromEntries(
     TEXT_FIELDS.flatMap((f) => [
