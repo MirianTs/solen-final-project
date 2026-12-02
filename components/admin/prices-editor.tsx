@@ -116,6 +116,8 @@ function ColumnCard({
   const [title, setTitle] = useState(column.title);
   const [pending, startTransition] = useTransition();
   const dirty = title.trim() !== column.title;
+  // An empty title is rejected by the server, so it is not offered for saving (same as the add form).
+  const canSave = dirty && title.trim() !== "";
 
   function save() {
     startTransition(async () => {
@@ -154,14 +156,14 @@ function ColumnCard({
           value={title}
           maxLength={100}
           onChange={(e) => setTitle(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && dirty && !pending && save()}
+          onKeyDown={(e) => e.key === "Enter" && canSave && !pending && save()}
           className="admin-input font-bold text-accent"
         />
         {dirty && (
           <button
             type="button"
             onClick={save}
-            disabled={pending}
+            disabled={pending || !canSave}
             aria-label={`სექცია „${column.title}“ — სათაურის შენახვა`}
             className="admin-btn-ghost shrink-0"
           >
