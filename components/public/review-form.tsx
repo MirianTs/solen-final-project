@@ -23,6 +23,8 @@ export function ReviewForm({ siteKey }: { siteKey: string }) {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // Never send the same review twice, even if a submit event arrives before the button is disabled.
+    if (pending) return;
     setError(null);
 
     if (rating < 1) return setError({ message: "აირჩიეთ შეფასება (1–5 ვარსკვლავი).", field: "rating" });
