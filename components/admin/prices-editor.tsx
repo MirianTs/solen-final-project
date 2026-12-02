@@ -273,7 +273,13 @@ function ServiceRow({
           className="admin-input w-auto min-w-0 flex-1 sm:w-36 sm:flex-none"
         />
         {dirty && (
-          <button type="button" onClick={save} disabled={pending} className="admin-btn-primary min-h-12">
+          <button
+            type="button"
+            onClick={save}
+            disabled={pending}
+            aria-label={`„${service.name}“ შენახვა`}
+            className="admin-btn-primary min-h-12"
+          >
             შენახვა
           </button>
         )}
