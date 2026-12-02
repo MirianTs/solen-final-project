@@ -179,7 +179,13 @@ export function PhotoSlotCard({ slot, label, hint, initialUrl, initialAlt, initi
             className="admin-input"
           />
           {alt.trim() !== savedAlt && (
-            <button type="button" onClick={onSaveAlt} disabled={busy} className="admin-btn-ghost shrink-0">
+            <button
+              type="button"
+              onClick={onSaveAlt}
+              disabled={busy}
+              aria-label={`აღწერის შენახვა: ${label}`}
+              className="admin-btn-ghost shrink-0"
+            >
               შენახვა
             </button>
           )}
