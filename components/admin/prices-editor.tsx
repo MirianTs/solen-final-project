@@ -227,6 +227,8 @@ function ServiceRow({
   const [price, setPrice] = useState(service.price);
   const [pending, startTransition] = useTransition();
   const dirty = name.trim() !== service.name || price.trim() !== service.price;
+  // The server rejects an empty name, so a nameless card is not offered for saving.
+  const canSave = dirty && name.trim() !== "";
 
   function save() {
     startTransition(async () => {
@@ -250,7 +252,7 @@ function ServiceRow({
   }
 
   // Ignore Enter while a save is running, so a quick double press does not send it twice.
-  const onEnter = (e: KeyboardEvent) => e.key === "Enter" && dirty && !pending && save();
+  const onEnter = (e: KeyboardEvent) => e.key === "Enter" && canSave && !pending && save();
 
   return (
     <div className="flex items-start gap-1 p-2">
@@ -278,7 +280,7 @@ function ServiceRow({
           <button
             type="button"
             onClick={save}
-            disabled={pending}
+            disabled={pending || !canSave}
             aria-label={`„${service.name}“ შენახვა`}
             className="admin-btn-primary min-h-12"
           >
