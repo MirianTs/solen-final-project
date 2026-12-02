@@ -18,6 +18,8 @@ export default async function ContactsPage() {
     key: f.key,
     label: f.label,
     placeholder: f.placeholder,
+    // Plain-text settings (the address) are capped at 200 characters by saveSettings.
+    max: f.kind === "text" ? 200 : undefined,
     type: f.kind === "phone" ? ("tel" as const) : f.kind === "url" ? ("url" as const) : ("text" as const),
   });
 
