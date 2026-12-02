@@ -158,7 +158,13 @@ function ColumnCard({
           className="admin-input font-bold text-accent"
         />
         {dirty && (
-          <button type="button" onClick={save} disabled={pending} className="admin-btn-ghost shrink-0">
+          <button
+            type="button"
+            onClick={save}
+            disabled={pending}
+            aria-label={`სექცია „${column.title}“ — სათაურის შენახვა`}
+            className="admin-btn-ghost shrink-0"
+          >
             შენახვა
           </button>
         )}
