@@ -8,7 +8,9 @@ export const metadata: Metadata = { title: "კონტაქტები" };
 
 export default async function ContactsPage() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("settings").select("key, value");
+  const { data, error } = await supabase.from("settings").select("key, value");
+  // Never show an empty form on a failed read: saving it would clear every contact.
+  if (error) throw new Error(`Could not load settings: ${error.message}`);
   const stored = Object.fromEntries((data ?? []).map((r) => [r.key, r.value]));
   const initial = Object.fromEntries(SETTING_FIELDS.map((f) => [f.key, stored[f.key] ?? ""]));
 
