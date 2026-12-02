@@ -44,7 +44,7 @@ export function ContactButtons({ links, variant }: { links: ContactLinks; varian
         href={links.viberMobile}
         numberDisplay={links.viberDisplay}
         className={s.link}
-        ariaLabel={large ? undefined : "Viber"}
+        ariaLabel={large ? undefined : `Viber ${links.viberDisplay}`}
       >
         <ViberIcon className={s.icon} />
         {large && <span>Viber</span>}
